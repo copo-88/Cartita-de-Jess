@@ -3,79 +3,82 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10091b">
-  <title>Una cartita para Jesús 💜</title>
+  <meta name="theme-color" content="#120b1d">
+  <title>Una cartita para Jess 💜</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Parisienne&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#10091b; --purple:#9b6bd6; --light:#eadcff; --ink:#21142d; }
-    * { box-sizing: border-box; }
+    :root { --night:#100a18; --purple:#8051a6; --lavender:#d8c1ec; --ink:#34243f; }
+    * { box-sizing:border-box; }
     body {
-      margin:0; min-height:100vh; display:grid; place-items:center; padding:24px;
-      color:#f6efff; font-family: Georgia, "Times New Roman", serif;
-      background: radial-gradient(ellipse at 50% 35%, #38204f 0%, #1c102b 38%, var(--bg) 76%);
-      overflow-x:hidden;
+      margin:0; min-height:100vh; display:grid; place-items:center; padding:26px 18px;
+      color:#f7f0ff; background:radial-gradient(ellipse at 50% 30%,#382248 0%,#1d1229 45%,var(--night) 100%);
+      font-family:"Cormorant Garamond",Georgia,serif;
     }
-    .wrap { width:min(100%, 520px); text-align:center; }
-    .eyebrow { color:#c9a7f2; letter-spacing:.22em; font: 11px Arial,sans-serif; }
-    h1 { font-size:clamp(30px,7vw,44px); margin:12px 0 8px; font-weight:normal; }
-    .sub { color:#cbbbdc; font:14px Arial,sans-serif; margin:0 0 30px; }
-    .envelope-button { border:0; background:none; color:inherit; cursor:pointer; padding:0; width:min(100%,360px); }
-    .envelope { position:relative; height:230px; margin:auto; filter:drop-shadow(0 18px 28px #0008); transition:transform .35s ease; }
+    .wrap { width:min(100%,540px); text-align:center; }
+    .eyebrow { color:#c9a9e3; letter-spacing:.24em; font:10px Arial,sans-serif; }
+    h1 { font-family:"Parisienne",cursive; font-weight:400; font-size:clamp(42px,10vw,58px); margin:12px 0 2px; }
+    .subtitle { margin:0 0 30px; color:#cbbbd7; font:13px Arial,sans-serif; }
+    .envelope-button { border:0; padding:0; background:none; cursor:pointer; width:min(100%,350px); color:inherit; }
+    .envelope { position:relative; height:225px; filter:drop-shadow(0 18px 28px #0008); transition:transform .35s; }
     .envelope-button:hover .envelope { transform:translateY(-5px); }
-    .back { position:absolute; inset:18px 0 0; background:#6d429b; border:1px solid #bd91ec; border-radius:9px; }
-    .letter-peek { position:absolute; left:8%; width:84%; height:175px; bottom:15px; background:#f4eafa; border-radius:5px; color:#4a315b; padding:24px 12px; font-size:20px; transition:transform .8s ease; }
-    .letter-peek span { display:block; font-size:12px; margin-top:8px; color:#876a9b; }
-    .front { position:absolute; inset:18px 0 0; overflow:hidden; border-radius:9px; background:#8c5db8; clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%); }
-    .flap { position:absolute; left:0; top:18px; width:100%; height:125px; background:#b184d8; clip-path:polygon(0 0,100% 0,50% 100%); transform-origin:top; transition:transform .8s ease; z-index:3; }
-    .seal { position:absolute; z-index:4; left:50%; top:116px; transform:translateX(-50%); width:43px; height:43px; border-radius:50%; display:grid; place-items:center; background:#e4c8ff; color:#633b86; font-size:22px; box-shadow:0 3px 12px #32154888; transition:opacity .3s; }
-    .hint { margin-top:24px; color:#d8c4ed; font:13px Arial,sans-serif; }
-    .letter { display:none; text-align:left; color:var(--ink); background:linear-gradient(145deg,#fffaff,#eee1f7); border:1px solid #c9a6e5; border-radius:12px; padding:clamp(22px,6vw,38px); box-shadow:0 18px 60px #0008; animation:appear .8s ease both; }
-    .letter h2 { text-align:center; font-size:27px; color:#71449a; font-weight:normal; margin:0 0 22px; }
-    .letter p { font-size:16px; line-height:1.75; margin:0 0 14px; }
-    .sign { text-align:right; color:#71449a; font-style:italic; margin-top:22px!important; }
-    .opened .envelope-button { display:none; }
+    .back { position:absolute; inset:18px 0 0; border:1px solid #b895d2; border-radius:8px; background:#684487; }
+    .peek { position:absolute; left:8%; width:84%; height:174px; bottom:14px; padding:24px 12px; border-radius:4px; background:#fffdfd; color:#6b4b80; font-family:"Parisienne",cursive; font-size:27px; }
+    .peek small { display:block; font:11px Arial,sans-serif; margin-top:6px; color:#9b83ad; }
+    .front { position:absolute; inset:18px 0 0; border-radius:8px; background:#9168b0; clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%); }
+    .flap { position:absolute; z-index:3; top:18px; left:0; width:100%; height:128px; background:#b18bcf; clip-path:polygon(0 0,100% 0,50% 100%); transform-origin:top; transition:transform .75s ease; }
+    .seal { position:absolute; z-index:4; top:116px; left:50%; transform:translateX(-50%); width:42px; height:42px; display:grid; place-items:center; border-radius:50%; color:#69447e; background:#f0e5f8; font-size:21px; box-shadow:0 3px 12px #32154866; }
+    .hint { margin-top:23px; color:#d4c1e3; font:12px Arial,sans-serif; }
+    .letter {
+      display:none; position:relative; overflow:hidden; text-align:left; color:var(--ink);
+      background:#fffefe; border:1px solid #d8c4e8; border-radius:8px;
+      padding:clamp(25px,6vw,43px); box-shadow:0 20px 60px #0008;
+      animation:reveal .8s ease both;
+    }
+    .letter:before { content:""; position:absolute; top:0; left:0; right:0; height:5px; background:linear-gradient(90deg,#8e62b1,#d8c1ec,#8e62b1); }
+    .letter:after { content:""; position:absolute; inset:14px; border:1px solid #eee5f4; pointer-events:none; border-radius:3px; }
+    .letter h2 { position:relative; z-index:1; text-align:center; color:#8051a6; font:38px "Parisienne",cursive; margin:2px 0 22px; }
+    .letter p { position:relative; z-index:1; font-size:18px; line-height:1.55; margin:0 0 13px; }
+    .letter strong { color:#70468e; font-weight:600; }
+    .sign { text-align:right; color:#8051a6; font:28px "Parisienne",cursive; margin:23px 0 0!important; }
+    .tiny { color:#8f7b9f; font:10px Arial,sans-serif; margin-top:22px; letter-spacing:.08em; }
+    .opened .envelope-button,.opened .hint { display:none; }
     .opened .letter { display:block; }
-    .opened .sub { display:none; }
-    @keyframes appear { from {opacity:0; transform:translateY(16px) scale(.98)} to {opacity:1; transform:none} }
-    .tiny { color:#8f78a5; font:11px Arial,sans-serif; text-align:center; margin-top:22px; }
-    @media (prefers-reduced-motion: reduce) { *,*::before,*::after {animation:none!important;transition:none!important;} }
+    .opened .subtitle { display:none; }
+    @keyframes reveal { from {opacity:0; transform:translateY(18px) scale(.985)} to {opacity:1; transform:none} }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*:after {animation:none!important;transition:none!important;} }
   </style>
 </head>
 <body>
   <main class="wrap" id="page">
     <div class="eyebrow">✦ UNA PEQUEÑA SORPRESA ✦</div>
-    <h1>Para Jesús 💜</h1>
-    <p class="sub">Hay algo especial esperando por ti...</p>
-
+    <h1>Para Jess 💜</h1>
+    <p class="subtitle">Hay algo especial esperando por ti...</p>
     <button class="envelope-button" id="openButton" aria-label="Abrir la carta">
       <div class="envelope" aria-hidden="true">
         <div class="back"></div>
-        <div class="letter-peek">Para ti, Jesús<span>con mucho cariño ♡</span></div>
-        <div class="front"></div>
-        <div class="flap"></div>
-        <div class="seal">♡</div>
+        <div class="peek">Una cartita para ti<small>con mucho cariño ♡</small></div>
+        <div class="front"></div><div class="flap"></div><div class="seal">♡</div>
       </div>
     </button>
     <p class="hint" id="hint">Toca el sobre para abrir tu cartita ♡</p>
-
     <article class="letter" aria-live="polite">
-      <h2>Holaaa, Jesús. ¿Cómo tas? 💜</h2>
+      <h2>Holaaa, Jess. ¿Cómo tas? 💜</h2>
       <p>Espero que estés muy biennn. :3</p>
       <p>Te dejo esta cartita porque te quiero mucho y quería tener un pequeño detalle contigo en un día tan especial.</p>
       <p>Primero que nada, ¡feliz cumpleaños! Espero que hoy te la pases súper bonito, que disfrutes muchísimo tu día y que recibas muchas cositas lindas. Deseo de todo corazón que este nuevo año de vida venga acompañado de muchas alegrías, nuevas experiencias y momentos que te hagan muy feliz.</p>
       <p>Quiero que sepas que eres una personita a la que le tengo mucho cariño y que me alegra tenerte como amigo. Espero que nunca te falten motivos para sonreír y que poco a poco puedas cumplir todas esas metas que tienes.</p>
       <p>Cuídate mucho, disfruta tu día y no olvides que te quiero bastanteee. 💜</p>
-      <p><strong>¡FELIZ CUMPLEAÑOS, JESÚS!</strong> 🎂</p>
+      <p><strong>¡FELIZ CUMPLEAÑOS, JESS!</strong> 🎂</p>
       <p class="sign">Con mucho cariño,<br>Mavie ♡</p>
     </article>
-    <div class="tiny">Hecho con cariño 💜</div>
+    <div class="tiny">HECHO CON CARIÑO · Mavie ♡</div>
   </main>
   <script>
-    const page = document.getElementById('page');
-    const button = document.getElementById('openButton');
-    const hint = document.getElementById('hint');
-    button.addEventListener('click', () => {
-      page.classList.add('opened');
-      hint.textContent = '';
+    document.getElementById('openButton').addEventListener('click', () => {
+      document.getElementById('page').classList.add('opened');
+      document.getElementById('hint').textContent = '';
     });
   </script>
 </body>
